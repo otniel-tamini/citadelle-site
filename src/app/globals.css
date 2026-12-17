@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Citadelle — Thème & variables de design
+   ============================================================ */
+
+/* Polices chargées via next/font dans layout.tsx */
+@theme {
+  /* Couleurs de fond (thème sombre par défaut) */
+  --color-bg: #070B14;
+  --color-surface: #0E1524;
+  --color-border: #1E293B;
+  --color-border-hover: #334155;
+
+  /* Texte */
+  --color-text: #F8FAFC;
+  --color-text-muted: #94A3B8;
+
+  /* Accents */
+  --color-accent: #D4A017;      /* or */
+  --color-accent-gradient: #F5C542;
+  --color-success: #10B981;     /* vert émeraude */
+  --color-cyan-glow: #22D3EE;   /* halo bleu-cyan discret */
+
+  /* Polices */
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-space-grotesk);
+}
+
+/* Thème clair (appliqué via .light sur <html>) */
+.light {
+  --color-bg: #F8FAFC;
+  --color-surface: #FFFFFF;
+  --color-border: #E2E8F0;
+  --color-border-hover: #CBD5E1;
+  --color-text: #0F172A;
+  --color-text-muted: #475569;
+}
+
+/* Utilitaires d'opacité pour les ombres/halos */
+.shadow-gold {
+  box-shadow: 0 0 30px rgba(212, 160, 23, 0.15);
+}
+.shadow-cyan-glow {
+  box-shadow: 0 0 40px rgba(34, 211, 238, 0.10);
+}
+
+/* Keyframes — effets Magic UI */
+@keyframes shiny {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes gradient-x {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-gradient-x {
+  background-size: 200% 200%;
+  animation: gradient-x 4s ease infinite;
+}
+
+.shiny-beam {
+  animation: shiny var(--shiny-duration, 3s) infinite linear;
+}
+
+/* Respect de prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Masque la barre de défilement horizontalement tout en la gardant accessible */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent);
+}
