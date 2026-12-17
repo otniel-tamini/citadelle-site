@@ -122,7 +122,7 @@ export default function RootLayout({
 
   return (
     <html lang="fr" suppressHydrationWarning className={inter.className + " " + spaceGrotesk.className}>
-      <body className="bg-bg text-text antialiased selection:bg-accent selection:text-surface">
+      <body className="bg-bg text-text antialiased selection:bg-accent selection:text-surface overflow-x-hidden">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           {children}
           <script

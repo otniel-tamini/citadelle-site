@@ -18,7 +18,7 @@ export function Contact() {
           sizes="100vw"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#070B14] via-[#070B14]/90 to-[#070B14]" />
-        <div className="absolute top-1/2 left-1/2 h-[700px] w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/10 blur-[120px]" />
+        <div className="absolute top-1/2 left-1/2 h-[320px] w-[320px] md:h-[700px] md:w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/10 blur-[120px]" />
       </div>
 
       <div className="mx-auto max-w-7xl px-4">

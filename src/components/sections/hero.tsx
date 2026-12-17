@@ -38,8 +38,8 @@ export function Hero() {
       {/* Fond : dégradé + halo */}
       <div className="absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(212,160,23,0.12),_transparent_55%)]" />
-        <div className="absolute top-1/3 right-0 h-[520px] w-[520px] -translate-y-1/2 rounded-full bg-cyan-400/10 blur-[120px]" />
-        <div className="absolute bottom-0 left-0 h-[320px] w-[320px] rounded-full bg-amber-500/10 blur-[100px]" />
+        <div className="absolute top-1/3 right-0 h-[320px] w-[320px] md:h-[520px] md:w-[520px] -translate-y-1/2 rounded-full bg-cyan-400/10 blur-[120px]" />
+        <div className="absolute bottom-0 left-0 h-[220px] w-[220px] md:h-[320px] md:w-[320px] rounded-full bg-amber-500/10 blur-[100px]" />
         {/* Grille discrète */}
         <div
           className="absolute inset-0 opacity-[0.07]"
@@ -170,7 +170,7 @@ export function Hero() {
                     initial={{ opacity: 0, x: 20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.6 }}
-                    className="absolute bottom-4 right-4 w-[220px] rounded-xl border border-accent/30 bg-[#0E1524]/92 p-4 shadow-xl backdrop-blur"
+                    className="absolute bottom-4 right-4 w-[200px] sm:w-[220px] max-w-[calc(100%-2rem)] rounded-xl border border-accent/30 bg-[#0E1524]/92 p-4 shadow-xl backdrop-blur"
                   >
                     <div className="mb-3 flex items-center gap-2">
                       <ShieldCheck className="h-5 w-5 text-accent" />
