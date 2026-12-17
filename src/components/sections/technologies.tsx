@@ -1,85 +1,60 @@
 "use client";
 
-import {
-  siNextcloud,
-  siOwncloud,
-  siOnlyoffice,
-  siOdoo,
-  siErpnext,
-  siKeycloak,
-  siProxmox,
-  siDocker,
-  siKubernetes,
-  siWordpress,
-  siGrafana,
-  siMattermost,
-  siNginx,
-  siLinux,
-} from "simple-icons";
 import { Marquee } from "@/components/magicui/marquee";
 import { site } from "@/config/site";
 import { cn } from "@/lib/cn";
 
-type SimpleIcon = { title: string; path: string; hex: string; slug?: string };
+type Tech = { name: string; logo: string };
 
-const ICON_MAP: Record<string, SimpleIcon | undefined> = {
-  Nextcloud: siNextcloud as SimpleIcon,
-  ownCloud: siOwncloud as SimpleIcon,
-  OnlyOffice: siOnlyoffice as SimpleIcon,
-  Odoo: siOdoo as SimpleIcon,
-  ERPNext: siErpnext as SimpleIcon,
-  Keycloak: siKeycloak as SimpleIcon,
-  Proxmox: siProxmox as SimpleIcon,
-  Docker: siDocker as SimpleIcon,
-  Kubernetes: siKubernetes as SimpleIcon,
-  WordPress: siWordpress as SimpleIcon,
-  Grafana: siGrafana as SimpleIcon,
-  Mattermost: siMattermost as SimpleIcon,
-  Nginx: siNginx as SimpleIcon,
-  Linux: siLinux as SimpleIcon,
-};
-
-// Couleurs de secours pour les technos sans icône simple-icons
-const FALLBACK_COLORS: Record<string, string> = {
-  Mailcow: "#0EA5E9",
-  Zimbra: "#2A5DB0",
-  GLPI: "#F29200",
-  Wazuh: "#3A86FF",
-  Zabbix: "#D40000",
-  Restic: "#00A9E0",
+// Logos officiels (sites officiels / Wikimedia / GitHub officiel)
+const TECH_LOGOS: Record<string, Tech> = {
+  Nextcloud:  { name: "Nextcloud",  logo: "https://upload.wikimedia.org/wikipedia/commons/6/60/Nextcloud_Logo.svg" },
+  ownCloud:   { name: "ownCloud",   logo: "https://upload.wikimedia.org/wikipedia/commons/b/b6/OwnCloud2-Logo.svg" },
+  Mailcow:    { name: "Mailcow",    logo: "https://mailcow.email/images/cow_mailcow.svg" },
+  Zimbra:     { name: "Zimbra",     logo: "https://www.zimbra.com/wp-content/uploads/2016/06/zimbra-logo-color-282.png" },
+  GLPI:       { name: "GLPI",       logo: "https://raw.githubusercontent.com/glpi-project/glpi/main/public/pics/logos/logo-GLPI-250-black.png" },
+  Odoo:       { name: "Odoo",       logo: "https://upload.wikimedia.org/wikipedia/commons/5/50/Odoo_logo.svg" },
+  ERPNext:    { name: "ERPNext",    logo: "https://erpnext.com/files/erpnext-logo-blue-v2.png" },
+  Keycloak:   { name: "Keycloak",   logo: "https://upload.wikimedia.org/wikipedia/commons/2/29/Keycloak_Logo.png" },
+  Proxmox:    { name: "Proxmox",    logo: "https://upload.wikimedia.org/wikipedia/commons/9/92/Logo_Proxmox.svg" },
+  Docker:     { name: "Docker",     logo: "https://upload.wikimedia.org/wikipedia/commons/7/79/Docker_%28container_engine%29_logo.png" },
+  Kubernetes: { name: "Kubernetes", logo: "https://upload.wikimedia.org/wikipedia/commons/3/39/Kubernetes_logo_without_workmark.svg" },
+  WordPress:  { name: "WordPress",  logo: "https://upload.wikimedia.org/wikipedia/commons/2/20/WordPress_logo.svg" },
+  Grafana:    { name: "Grafana",    logo: "https://upload.wikimedia.org/wikipedia/commons/3/3b/Grafana_icon.svg" },
+  Wazuh:      { name: "Wazuh",      logo: "https://avatars.githubusercontent.com/u/13752566?s=200&v=4" },
+  Zabbix:     { name: "Zabbix",     logo: "https://assets.zabbix.com/img/logo/zabbix_logo_500x131.png" },
+  Restic:     { name: "Restic",     logo: "https://restic.net/img/logo.png" },
+  OnlyOffice: { name: "OnlyOffice", logo: "https://static-www.onlyoffice.com/images/logo_new.svg" },
+  Mattermost: { name: "Mattermost", logo: "https://avatars.githubusercontent.com/u/9828093?s=200&v=4" },
+  Nginx:      { name: "Nginx",      logo: "https://upload.wikimedia.org/wikipedia/commons/c/c5/Nginx_logo.svg" },
+  Linux:      { name: "Linux",      logo: "https://upload.wikimedia.org/wikipedia/commons/3/35/Tux.svg" },
 };
 
 function TechLogo({ name }: { name: string }) {
-  const icon = ICON_MAP[name];
-  const fallback = FALLBACK_COLORS[name] || "#D4A017";
+  const tech = TECH_LOGOS[name];
 
   return (
     <div
       className={cn(
-        "group flex h-12 min-w-[150px] items-center gap-3 rounded-xl border border-border/60 bg-[#0B1220]/80 px-4 py-2 backdrop-blur transition-all hover:border-accent/40 hover:bg-accent/5",
+        "group flex h-16 min-w-[180px] items-center gap-4 rounded-xl border border-border/60 bg-surface/80 px-4 py-2.5 backdrop-blur transition-all hover:border-accent/40 hover:bg-accent/5",
       )}
       title={name}
     >
-      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-white/5">
-        {icon ? (
-          <svg
-            viewBox="0 0 24 24"
-            className="h-5 w-5"
-            style={{ fill: `#${icon.hex}` }}
-            aria-hidden="true"
-          >
-            <path d={icon.path} />
-          </svg>
+      <div className="flex h-12 w-14 shrink-0 items-center justify-center rounded-lg bg-white p-1.5 shadow-sm ring-1 ring-black/5">
+        {tech?.logo ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={tech.logo}
+            alt={`Logo officiel ${name}`}
+            className="h-full w-full object-contain"
+            loading="lazy"
+            referrerPolicy="no-referrer"
+          />
         ) : (
-          <span
-            className="text-xs font-bold"
-            style={{ color: fallback }}
-          >
-            {name.slice(0, 2).toUpperCase()}
-          </span>
+          <span className="text-xs font-bold text-accent">{name.slice(0, 2).toUpperCase()}</span>
         )}
       </div>
-      <span className="whitespace-nowrap text-sm font-medium text-text/90">{name}</span>
+      <span className="whitespace-nowrap text-sm md:text-base font-medium text-text/90">{name}</span>
     </div>
   );
 }
@@ -102,10 +77,10 @@ export function Technologies() {
           </p>
         </div>
 
-        <div className="space-y-4">
-          <Marquee items={items} direction="left" speed={28} />
-          <Marquee items={items} direction="right" speed={32} />
+        <div>
+          <Marquee items={items} direction="left" speed={32} />
         </div>
+        <p className="mt-6 text-xs text-muted/70">Logos des marques respectives — utilisés à titre de référence technique.</p>
       </div>
     </section>
   );

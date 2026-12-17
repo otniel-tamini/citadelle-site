@@ -14,10 +14,10 @@ export function Contact() {
           src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1600&auto=format&fit=crop"
           alt="Réseau mondial sécurisé"
           fill
-          className="object-cover opacity-20"
+          className="object-cover opacity-15 dark:opacity-20"
           sizes="100vw"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#070B14] via-[#070B14]/90 to-[#070B14]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-bg via-bg/95 to-bg" />
         <div className="absolute top-1/2 left-1/2 h-[320px] w-[320px] md:h-[700px] md:w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/10 blur-[120px]" />
       </div>
 

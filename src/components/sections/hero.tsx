@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { Mail, ShieldCheck, Clock, MapPin, CheckCircle2, Lock, Server } from "lucide-react";
+import { MessageCircle, ShieldCheck, Clock, MapPin, CheckCircle2, Lock, Server } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AnimatedShinyText } from "@/components/magicui/animated-shiny-text";
 import { AnimatedGradientText } from "@/components/magicui/animated-gradient-text";
@@ -123,7 +123,7 @@ export function Hero() {
               </Button>
               <Button asChild variant="outline" size="lg" className="w-full sm:w-auto gap-2 border-accent/40 hover:bg-accent/10">
                 <Link href={site.contact.whatsappLink} target="_blank" rel="noopener noreferrer">
-                  <Mail className="h-5 w-5" /> Discuter sur WhatsApp
+                  <MessageCircle className="h-5 w-5" /> Discuter sur WhatsApp
                 </Link>
               </Button>
             </div>
@@ -174,9 +174,9 @@ export function Hero() {
                   >
                     <div className="mb-3 flex items-center gap-2">
                       <ShieldCheck className="h-5 w-5 text-accent" />
-                      <span className="text-sm font-semibold text-text">Protection active</span>
+                      <span className="text-sm font-semibold text-white">Protection active</span>
                     </div>
-                    <div className="space-y-2 text-xs text-muted">
+                    <div className="space-y-2 text-xs text-slate-300">
                       <div className="flex items-center gap-2">
                         <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" /> Sauvegarde chiffrée
                       </div>
@@ -191,7 +191,7 @@ export function Hero() {
                 </div>
 
                 {/* Bande info sous l'image */}
-                <div className="grid grid-cols-3 divide-x divide-border/60 border-t border-border/60 bg-[#0B1220]">
+                <div className="grid grid-cols-3 divide-x divide-border/60 border-t border-border/60 bg-surface/80">
                   {[
                     { icon: ShieldCheck, label: "Sécurité" },
                     { icon: Server, label: "Souveraineté" },
@@ -221,11 +221,19 @@ export function Hero() {
                 Un accompagnement de proximité pour les entreprises, écoles, ONG et institutions au Burkina Faso.
               </p>
             </div>
-            <div className="flex flex-wrap gap-8 md:gap-12">
-              {stats.map((stat) => (
-                <NumberTicker key={stat.label} label={stat.label} value={stat.value} suffix={stat.suffix} />
-              ))}
-            </div>
+            {stats.some((s) => s.value !== "TODO") ? (
+              <div className="flex flex-wrap gap-8 md:gap-12">
+                {stats.filter((s) => s.value !== "TODO").map((stat) => (
+                  <NumberTicker key={stat.label} label={stat.label} value={stat.value} suffix={stat.suffix} />
+                ))}
+              </div>
+            ) : (
+              <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
+                <span className="inline-flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-accent" />Basé à Ouagadougou</span>
+                <span className="inline-flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-accent" />Support en français</span>
+                <span className="inline-flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-accent" />Solutions open source</span>
+              </div>
+            )}
           </div>
         </div>
       </div>

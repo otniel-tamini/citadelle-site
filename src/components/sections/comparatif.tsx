@@ -46,7 +46,7 @@ export function Comparatif() {
         </Reveal>
 
         <div className="overflow-hidden rounded-2xl border border-border bg-surface/60 backdrop-blur">
-          <div className="hidden md:grid md:grid-cols-[1.1fr_1fr_1fr] bg-[#0B1220] border-b border-border/60 text-xs font-semibold uppercase tracking-wider text-muted">
+          <div className="hidden md:grid md:grid-cols-[1.1fr_1fr_1fr] bg-surface/80 border-b border-border/60 text-xs font-semibold uppercase tracking-wider text-muted">
             <div className="px-6 py-4">Critère</div>
             <div className="px-6 py-4">Solutions propriétaires</div>
             <div className="px-6 py-4 text-accent">Approche Citadelle</div>

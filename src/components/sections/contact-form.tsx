@@ -88,16 +88,16 @@ export function ContactForm({ prefillBesoin }: { prefillBesoin?: string }) {
       <div className="text-center py-16">
         <Confetti color="#D4A017" />
         <div className="flex flex-col items-center gap-4">
-          <div className="w-16 h-16 rounded-full bg-success/10 flex items-center justify-center text-success mb-4">
-            <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M5 13l4 4L19 7" />
+          <div className="w-16 h-16 rounded-full bg-emerald-400/10 flex items-center justify-center text-emerald-400 mb-4">
+            <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M5 13l4 4L19 7" />
             </svg>
           </div>
           <h3 className="font-display text-2xl font-bold text-text">Message envoyé !</h3>
-          <p className="text-muted">
-            Nous avons bien reçu votre demande. Otniel vous répondra sous 48 heures.
+          <p className="text-muted max-w-sm">
+            Nous avons bien reçu votre demande. Nous vous répondons sous 48 heures.
           </p>
-          <Button variant="outline" onClick={() => reset()}>
+          <Button variant="outline" onClick={() => { setIsSent(false); reset(); }}>
             Envoyer un autre message
           </Button>
         </div>
@@ -105,76 +105,80 @@ export function ContactForm({ prefillBesoin }: { prefillBesoin?: string }) {
     );
   }
 
+  const fieldClass = (hasError?: boolean) =>
+    cn(
+      "w-full rounded-lg border bg-surface/50 px-4 py-3 text-sm text-text placeholder:text-muted/60 focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/30 transition-colors",
+      hasError ? "border-red-400/70" : "border-border",
+    );
+
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+    <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
       <div className="grid md:grid-cols-2 gap-5">
         <div className="space-y-2">
-          <label className="block text-sm font-medium text-text">Nom *</label>
+          <label htmlFor="nom" className="block text-sm font-medium text-text">Nom <span className="text-accent">*</span></label>
           <input
+            id="nom"
+            autoComplete="name"
+            aria-invalid={!!errors.nom}
+            aria-describedby={errors.nom ? "nom-error" : undefined}
             {...register("nom")}
-            className={cn(
-              "w-full rounded-lg border border-border bg-surface/50 px-4 py-3 text-sm text-text focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-all",
-              errors.nom && "border-destructive/50",
-            )}
-            placeholder="Jean Kaboré"
+            className={fieldClass(!!errors.nom)}
+            placeholder="Votre nom"
           />
-          {errors.nom && (
-            <p className="text-xs text-destructive/70">{errors.nom.message}</p>
-          )}
+          {errors.nom && <p id="nom-error" className="text-xs text-red-400" role="alert">{errors.nom.message}</p>}
         </div>
         <div className="space-y-2">
-          <label className="block text-sm font-medium text-text">Entreprise *</label>
+          <label htmlFor="entreprise" className="block text-sm font-medium text-text">Entreprise / Structure <span className="text-accent">*</span></label>
           <input
+            id="entreprise"
+            autoComplete="organization"
+            aria-invalid={!!errors.entreprise}
+            aria-describedby={errors.entreprise ? "entreprise-error" : undefined}
             {...register("entreprise")}
-            className={cn(
-              "w-full rounded-lg border border-border bg-surface/50 px-4 py-3 text-sm text-text focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-all",
-              errors.entreprise && "border-destructive/50",
-            )}
-            placeholder="Ma SARL"
+            className={fieldClass(!!errors.entreprise)}
+            placeholder="Nom de votre structure"
           />
-          {errors.entreprise && (
-            <p className="text-xs text-destructive/70">{errors.entreprise.message}</p>
-          )}
+          {errors.entreprise && <p id="entreprise-error" className="text-xs text-red-400" role="alert">{errors.entreprise.message}</p>}
         </div>
       </div>
 
       <div className="grid md:grid-cols-2 gap-5">
         <div className="space-y-2">
-          <label className="block text-sm font-medium text-text">Téléphone *</label>
+          <label htmlFor="telephone" className="block text-sm font-medium text-text">Téléphone / WhatsApp <span className="text-accent">*</span></label>
           <input
+            id="telephone"
+            type="tel"
+            autoComplete="tel"
+            aria-invalid={!!errors.telephone}
+            aria-describedby={errors.telephone ? "telephone-error" : undefined}
             {...register("telephone")}
-            className={cn(
-              "w-full rounded-lg border border-border bg-surface/50 px-4 py-3 text-sm text-text focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-all",
-              errors.telephone && "border-destructive/50",
-            )}
+            className={fieldClass(!!errors.telephone)}
             placeholder="+226 64 45 85 14"
           />
-          {errors.telephone && (
-            <p className="text-xs text-destructive/70">{errors.telephone.message}</p>
-          )}
+          {errors.telephone && <p id="telephone-error" className="text-xs text-red-400" role="alert">{errors.telephone.message}</p>}
         </div>
         <div className="space-y-2">
-          <label className="block text-sm font-medium text-text">E-mail *</label>
+          <label htmlFor="email" className="block text-sm font-medium text-text">E-mail <span className="text-accent">*</span></label>
           <input
-            {...register("email")}
+            id="email"
             type="email"
-            className={cn(
-              "w-full rounded-lg border border-border bg-surface/50 px-4 py-3 text-sm text-text focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-all",
-              errors.email && "border-destructive/50",
-            )}
-            placeholder="jean@entreprise.bf"
+            autoComplete="email"
+            aria-invalid={!!errors.email}
+            aria-describedby={errors.email ? "email-error" : undefined}
+            {...register("email")}
+            className={fieldClass(!!errors.email)}
+            placeholder="vous@entreprise.bf"
           />
-          {errors.email && (
-            <p className="text-xs text-destructive/70">{errors.email.message}</p>
-          )}
+          {errors.email && <p id="email-error" className="text-xs text-red-400" role="alert">{errors.email.message}</p>}
         </div>
       </div>
 
       <div className="space-y-2">
-        <label className="block text-sm font-medium text-text">Votre besoin *</label>
+        <label htmlFor="besoin" className="block text-sm font-medium text-text">Votre besoin <span className="text-accent">*</span></label>
         <select
+          id="besoin"
           {...register("besoin")}
-          className="w-full rounded-lg border border-border bg-surface/50 px-4 py-3 text-sm text-text focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-all"
+          className="w-full rounded-lg border border-border bg-surface/50 px-4 py-3 text-sm text-text focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/30 transition-colors"
         >
           {Object.entries(BESOIN_LABELS).map(([value, label]) => (
             <option key={value} value={value}>
@@ -185,19 +189,17 @@ export function ContactForm({ prefillBesoin }: { prefillBesoin?: string }) {
       </div>
 
       <div className="space-y-2">
-        <label className="block text-sm font-medium text-text">Message *</label>
+        <label htmlFor="message" className="block text-sm font-medium text-text">Message <span className="text-accent">*</span></label>
         <textarea
-          {...register("message")}
+          id="message"
           rows={4}
-          className={cn(
-            "w-full rounded-lg border border-border bg-surface/50 px-4 py-3 text-sm text-text focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-all",
-            errors.message && "border-destructive/50",
-          )}
-          placeholder="Décrivez votre besoin (ex: cloud privé pour 10 utilisateurs, messagerie @entreprise.bf...)"
+          aria-invalid={!!errors.message}
+          aria-describedby={errors.message ? "message-error" : undefined}
+          {...register("message")}
+          className={fieldClass(!!errors.message)}
+          placeholder="Décrivez votre besoin (ex : cloud privé pour 10 utilisateurs, messagerie @entreprise.bf, sauvegardes...)"
         />
-        {errors.message && (
-          <p className="text-xs text-destructive/70">{errors.message.message}</p>
-        )}
+        {errors.message && <p id="message-error" className="text-xs text-red-400" role="alert">{errors.message.message}</p>}
       </div>
 
       {/* Honeypot : invisible pour les humains, piège pour les bots */}
@@ -206,7 +208,7 @@ export function ContactForm({ prefillBesoin }: { prefillBesoin?: string }) {
         type="text"
         tabIndex={-1}
         autoComplete="off"
-        style={{ position: "absolute", left: "-9999px", width: "1px", height: "1px" }}
+        className="absolute -left-[9999px] h-px w-px opacity-0"
         aria-hidden="true"
       />
 
@@ -216,9 +218,11 @@ export function ContactForm({ prefillBesoin }: { prefillBesoin?: string }) {
         className="w-full"
         type="submit"
         disabled={isSubmitting}
+        aria-busy={isSubmitting}
       >
-        {isSubmitting ? "Envoi en cours..." : "Envoyer la demande"}
+        {isSubmitting ? "Envoi en cours..." : "Demander mon devis gratuit"}
       </Button>
+      <p className="text-xs text-muted text-center">Réponse sous 48h. Aucun spam, vos informations restent confidentielles.</p>
     </form>
   );
 }

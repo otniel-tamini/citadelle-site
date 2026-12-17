@@ -162,7 +162,7 @@ export function Solutions() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-80px" }}
                 transition={{ duration: 0.45 }}
-                className="grid overflow-hidden rounded-2xl border border-border bg-[#0B1220] lg:grid-cols-2"
+                className="grid overflow-hidden rounded-2xl border border-border bg-surface lg:grid-cols-2"
               >
                 <div className={`relative min-h-[260px] lg:min-h-full ${reversed ? "lg:order-2" : ""}`}>
                   <Image
@@ -172,7 +172,7 @@ export function Solutions() {
                     className="object-cover"
                     sizes="(max-width: 1024px) 100vw, 50vw"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1220] via-[#0B1220]/20 to-transparent lg:bg-gradient-to-r" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent lg:bg-gradient-to-r lg:from-black/60" />
                   <div className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full border border-accent/30 bg-[#0E1524]/90 px-3 py-1.5 text-xs font-semibold text-accent backdrop-blur">
                     <Icon className="h-4 w-4" />
                     {s.badge}
@@ -215,22 +215,26 @@ export function Solutions() {
         </div>
 
         {/* Autres solutions */}
-        <div className="mt-12 rounded-2xl border border-border bg-surface/50 p-6 md:p-8">
-          <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
+        <div className="mt-14 rounded-2xl border border-border bg-surface/60 p-6 md:p-8">
+          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className="text-sm font-semibold text-text">Autres déploiements sur demande</p>
-              <p className="mt-1 text-sm text-muted">On vous accompagne aussi sur ces outils, sans complexité inutile.</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">Sur demande</p>
+              <h3 className="mt-2 font-display text-2xl font-bold text-text">Et bien plus encore.</h3>
+              <p className="mt-2 max-w-2xl text-sm md:text-base text-muted">Votre besoin n'est pas dans la liste ? On déploie aussi ces outils, configurés et sécurisés pour votre équipe.</p>
             </div>
+            <p className="text-xs text-muted/80 shrink-0">Installation • Sécurisation • Formation</p>
           </div>
           <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
             {moreSolutions.map((item) => (
-              <div key={item.label} className="flex items-center gap-3 rounded-xl border border-border/60 bg-[#0B1220]/60 px-4 py-3">
-                <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0" style={{ fill: `#${item.icon.hex}` }} aria-hidden="true">
-                  <path d={item.icon.path} />
-                </svg>
+              <div key={item.label} className="group flex items-center gap-3 rounded-xl border border-border/60 bg-bg/40 px-4 py-4 transition-all hover:border-accent/40 hover:bg-accent/5 hover:-translate-y-0.5">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white ring-1 ring-black/5">
+                  <svg viewBox="0 0 24 24" className="h-5 w-5" style={{ fill: `#${item.icon.hex}` }} aria-hidden="true">
+                    <path d={item.icon.path} />
+                  </svg>
+                </div>
                 <div className="min-w-0">
-                  <p className="text-sm font-medium text-text">{item.label}</p>
-                  <p className="text-[11px] text-muted leading-snug">{item.desc}</p>
+                  <p className="text-sm font-semibold text-text">{item.label}</p>
+                  <p className="text-[11px] text-muted leading-snug mt-0.5">{item.desc}</p>
                 </div>
               </div>
             ))}

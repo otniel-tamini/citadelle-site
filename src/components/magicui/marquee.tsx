@@ -39,9 +39,9 @@ export function Marquee({
   const to = direction === "left" ? "-50%" : "0%";
 
   return (
-    <div className={cn("overflow-hidden h-10 md:h-12", className)}>
+    <div className={cn("overflow-hidden py-1", className)}>
       <motion.div
-        className="flex items-center gap-8 md:gap-12 whitespace-nowrap will-change-transform"
+        className="flex items-center gap-4 md:gap-6 whitespace-nowrap will-change-transform"
         animate={{ x: [from, to] }}
         transition={{
           repeat: Infinity,

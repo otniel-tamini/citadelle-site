@@ -15,7 +15,7 @@ export function FAQ() {
               Questions fréquentes
             </h2>
             <p className="mt-6 text-lg leading-relaxed text-muted">
-              Les réponses aux questions qu’on nous pose le plus souvent avant un déploiement.
+              Les réponses aux questions qu'on nous pose le plus souvent avant un déploiement.
             </p>
             <div className="mt-8 rounded-2xl border border-accent/20 bg-accent/5 p-5">
               <p className="text-sm font-medium text-text">Vous avez un cas particulier ?</p>

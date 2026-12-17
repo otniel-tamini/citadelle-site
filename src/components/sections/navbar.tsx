@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
-import { Moon, Sun, Menu, X, Phone, ExternalLink } from "lucide-react";
+import { Moon, Sun, Menu, X, MessageCircle, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/magicui/logo";
+import { site } from "@/config/site";
 import { cn } from "@/lib/cn";
 
 const NAV_LINKS = [
@@ -90,12 +91,12 @@ export function Navbar() {
             ))}
             <div className="mt-3 pt-3 border-t border-border/50">
               <a
-                href="https://wa.me/22664458514?text=Bonjour%2C%20je%20souhaite%20un%20devis%20Citadelle"
+                href={site.contact.whatsappLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-3 px-3 py-3 rounded-lg bg-accent text-accent-foreground font-medium"
+                className="flex items-center gap-3 px-3 py-3 rounded-lg bg-accent text-[#070B14] font-semibold"
               >
-                <Phone className="h-4 w-4" /> WhatsApp
+                <MessageCircle className="h-4 w-4" /> Discuter sur WhatsApp
                 <ExternalLink className="h-4 w-4 ml-auto" />
               </a>
             </div>
