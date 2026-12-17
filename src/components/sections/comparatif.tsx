@@ -1,6 +1,7 @@
 "use client";
 
 import { CheckCircle2, Minus } from "lucide-react";
+import { Reveal } from "@/components/magicui/reveal";
 
 export function Comparatif() {
   const rows = [
@@ -34,7 +35,7 @@ export function Comparatif() {
   return (
     <section id="comparatif" className="py-20 md:py-28 border-y border-border/50 bg-bg/30">
       <div className="mx-auto max-w-7xl px-4">
-        <div className="mx-auto max-w-3xl text-center mb-14 md:mb-20">
+        <Reveal className="mx-auto max-w-3xl text-center mb-14 md:mb-20">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Comparatif</p>
           <h2 className="mt-4 font-display text-3xl md:text-5xl font-bold tracking-tight text-text">
             Propriétaire vs Citadelle
@@ -42,7 +43,7 @@ export function Comparatif() {
           <p className="mt-6 text-lg leading-relaxed text-muted">
             Une comparaison honnête pour vous aider à choisir la solution la plus adaptée à votre structure.
           </p>
-        </div>
+        </Reveal>
 
         <div className="overflow-hidden rounded-2xl border border-border bg-surface/60 backdrop-blur">
           <div className="hidden md:grid md:grid-cols-[1.1fr_1fr_1fr] bg-[#0B1220] border-b border-border/60 text-xs font-semibold uppercase tracking-wider text-muted">

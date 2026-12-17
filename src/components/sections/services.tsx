@@ -6,6 +6,7 @@ import { ArrowRight, Clock, FileCheck2 } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { site } from "@/config/site";
+import { Reveal } from "@/components/magicui/reveal";
 import { cn } from "@/lib/cn";
 
 const SERVICE_IMAGES: Record<string, { src: string; alt: string }> = {
@@ -42,7 +43,7 @@ export function Services() {
   return (
     <section id="services" className="py-20 md:py-28 border-y border-border/50 bg-bg/30">
       <div className="mx-auto max-w-7xl px-4">
-        <div className="mx-auto max-w-3xl text-center mb-14 md:mb-20">
+        <Reveal className="mx-auto max-w-3xl text-center mb-14 md:mb-20">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Accompagnement</p>
           <h2 className="mt-4 font-display text-3xl md:text-5xl font-bold tracking-tight text-text">
             Et pour aller plus loin
@@ -50,7 +51,7 @@ export function Services() {
           <p className="mt-6 text-lg leading-relaxed text-muted">
             Au-delà des solutions phares, nous vous accompagnons aussi sur l’audit, la sécurisation, la gestion informatique et les outils métiers.
           </p>
-        </div>
+        </Reveal>
 
         <div className="grid gap-6 md:grid-cols-2">
           {complementary.map((service) => {

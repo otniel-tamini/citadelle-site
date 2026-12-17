@@ -1,6 +1,7 @@
 "use client";
 
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
+import { Reveal } from "@/components/magicui/reveal";
 import { site } from "@/config/site";
 
 export function FAQ() {
@@ -8,7 +9,7 @@ export function FAQ() {
     <section id="faq" className="py-20 md:py-28 border-y border-border/50">
       <div className="mx-auto max-w-7xl px-4">
         <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
-          <div>
+          <Reveal>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">FAQ</p>
             <h2 className="mt-4 font-display text-3xl md:text-5xl font-bold tracking-tight text-text">
               Questions fréquentes
@@ -23,7 +24,7 @@ export function FAQ() {
                 Discuter sur WhatsApp →
               </a>
             </div>
-          </div>
+          </Reveal>
 
           <div className="rounded-2xl border border-border bg-surface/60 p-4 md:p-6 backdrop-blur">
             <Accordion type="single" collapsible className="space-y-2">

@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, CheckCircle2, Cloud, Mail, ShieldCheck, Globe } from "lucide-react";
 import { siNextcloud, siOnlyoffice, siWordpress, siGitlab, siMysql, siPostgresql, siMongodb, siProxmox } from "simple-icons";
 import { Button } from "@/components/ui/button";
+import { Reveal } from "@/components/magicui/reveal";
 import { site } from "@/config/site";
 
 type SimpleIcon = { title: string; path: string; hex: string };
@@ -139,7 +140,7 @@ export function Solutions() {
   return (
     <section id="solutions" className="relative py-20 md:py-28 bg-surface/20 border-y border-border/50">
       <div className="mx-auto max-w-7xl px-4">
-        <div className="mx-auto max-w-3xl text-center">
+        <Reveal className="mx-auto max-w-3xl text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Nos solutions</p>
           <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-text md:text-5xl">
             Des solutions concrètes pour protéger et faire grandir votre activité
@@ -148,7 +149,7 @@ export function Solutions() {
             Pas de blabla. On installe des outils open source fiables, on les sécurise, et on les maintient pour vous.
             <span className="text-text font-medium"> Vous gardez le contrôle.</span>
           </p>
-        </div>
+        </Reveal>
 
         <div className="mt-14 space-y-8 md:mt-20 md:space-y-10">
           {solutions.map((s, index) => {
